@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'tela_relatorio.dart';
 
 class TelaHorta extends StatefulWidget {
   const TelaHorta({super.key});
@@ -9,6 +10,7 @@ class TelaHorta extends StatefulWidget {
  
 class _TelaHortaState extends State<TelaHorta> {
   double nivelagua = 50;
+  final TextEditingController nomeController = TextEditingController(); 
 
   String mensagemSituacao() {
    if (nivelagua <= 30) {
@@ -37,14 +39,14 @@ class _TelaHortaState extends State<TelaHorta> {
 
           children: [
             
-            const Text('Escreva o que quiser'),
+            const Text('Escreva o nome da planta'),
 
-            TextField(
-              decoration: const InputDecoration(
-                labelText: 'Nome da planta',
-              
-              ),
-            ),
+           TextField(
+  controller: nomeController,   // ← adicione aqui
+  decoration: const InputDecoration(
+    labelText: 'Nome da planta',
+  ),
+),
             const Icon(
               Icons.nature,
               color: Colors.green,
@@ -106,7 +108,28 @@ class _TelaHortaState extends State<TelaHorta> {
     );
   },
   child: const Text('Ver cuidados'),
-)
+),
+ElevatedButton(
+  onPressed: () {
+    if (nomeController.text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Informe o nome da planta.')),
+      );
+    } else {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => TelaRelatorio(
+            nomePlanta: nomeController.text,
+            nivelAgua: nivelagua,
+            situacao: mensagemSituacao(),
+          ),
+        ),
+      );
+    }
+  },
+  child: const Text('Ver relatório'),
+),
           ],
         ),
       ),
